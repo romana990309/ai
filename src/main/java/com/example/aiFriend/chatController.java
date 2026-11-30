@@ -35,11 +35,13 @@ public class chatController {
                     return callContent;
         }
         @GetMapping("/talk")
-        public String talk() {
+        public String talk(@RequestParam (name = "question")
+                                     String question) {
+            String roll ="너는 코딩 선생님이야";
          return chatClient
             .prompt()
-            .system("역할")
-            .user("실제하고싶은 질문")
+            .system(roll)
+            .user(question)
             .call()
             .content();
         }
